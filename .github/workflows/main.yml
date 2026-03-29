@@ -1,0 +1,24 @@
+name: Build DLL
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build-dll:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile C to DLL
+        run: |
+          gcc -shared -o MouseDriver.dll mousedriver.c -O2 -lsetupapi
+
+      - name: Upload compiled DLL
+        uses: actions/upload-artifact@v4
+        with:
+          name: MouseDriver-DLL
+          path: MouseDriver.dll
